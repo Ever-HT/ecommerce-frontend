@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <meta name="description" content="Tu tienda online de tecnología, hardware y desarrollo.">
+
+    <!-- CSS Arquitectura -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    
+    <!-- CSS Componentes -->
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/components/product-card.css">
+    <link rel="stylesheet" href="css/components/cart.css">
+    <link rel="stylesheet" href="css/components/buttons.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/components/toast.css">
+
+    <!-- CSS Páginas -->
+    <link rel="stylesheet" href="css/pages/home.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Contenedor para Notificaciones-->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navegación -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <strong>Ever-E-Commerce</strong> Store
+            </a>
+
+            <!-- Buscador -->
+            <div class="search-wrapper">
+                <input type="search" id="search-input" class="search-input" placeholder="Buscar por nombre o categoría...">
+                <button id="search-btn" class="btn-icon" aria-label="Buscar">⌕</button>
+            </div>
+
+            <nav class="navbar-menu">
+                <button id="cart-toggle" class="btn-cart" aria-label="Abrir carrito">
+                    Carrito <span id="cart-counter" class="badge">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Banner Principal -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Hardware y Tecnología al mejor precio</h1>
+            <p>Descubre nuestra nueva línea de componentes para desarrolladores y gamers.</p>
+            <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="catalog-layout">
+        
+        <!--Sidebar de Filtros -->
+        <aside class="filters-sidebar">
+            <div class="filter-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0; border: none;">Filtros</h3>
+                <button id="btn-clear-filters" class="btn-text" style="font-size: 0.85rem;">Limpiar</button>
+            </div>
+            
+            <div class="filter-group">
+                <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 0.8rem;">Categorías</h4>
+                <ul class="category-list" style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                    <li><button class="category-btn active" data-category="all">Todas las categorías</button></li>
+                    <li><button class="category-btn" data-category="Componentes PC">Componentes PC</button></li>
+                    <li><button class="category-btn" data-category="Microelectrónica">Microelectrónica</button></li>
+                    <li><button class="category-btn" data-category="Redes">Redes</button></li>
+                    <li><button class="category-btn" data-category="Accesorios">Accesorios</button></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!--Sección de Productos -->
+        <section id="catalogo" class="catalog-content">
+            <div class="catalog-controls">
+                <h2 id="category-title">Todos los productos</h2>
+                
+                <div class="sort-control">
+                    <label for="sort-select">Ordenar por:</label>
+                    <select id="sort-select" class="sort-select">
+                        <option value="default">Relevancia</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name-asc">Nombre: A - Z</option>
+                        <option value="name-desc">Nombre: Z - A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Contenedor donde inyectará las tarjetas -->
+            <div id="product-list" class="products-grid">
+                <!-- Loader inicial -->
+                <div class="loader">Cargando catálogo...</div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Panel del Carrito -->
+    <div id="cart-overlay" class="hidden"></div>
+    <aside id="cart-sidebar" class="hidden">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button id="close-cart">×</button>
+        </div>
+        
+        <div class="cart-body" id="cart-items">
+            <!--  -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total a Pagar:</span>
+                <span id="cart-total">Bs 0,00</span>
+            </div>
+            <!-- Botones -->
+            <button id="btn-checkout" class="btn btn-primary btn-full" style="margin-top: 1rem;">
+                Proceder al Pago
+            </button>
+            <button id="btn-empty-cart" class="btn btn-secondary btn-full" style="margin-top: 0.5rem;">
+                Vaciar Carrito
+            </button>
+        </div>
+    </aside>
+
+    <!--  -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
+    <!--Detalles del Producto -->
+    <div id="modal-container" class="modal-container hidden">
+        <div class="modal-content">
+            <button id="close-modal" class="btn-icon close-modal">×</button>
+            <div id="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Ever-E-Commerce</h4>
+                <p>Desarrollado por Ever </p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Políticas de privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--  -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

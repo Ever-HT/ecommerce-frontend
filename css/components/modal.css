@@ -1,0 +1,126 @@
+.modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-container.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: var(--bg-surface);
+    width: 100%;
+    max-width: 850px;
+    border-radius: var(--radius-lg);
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.modal-container.hidden .modal-content {
+    transform: translateY(20px);
+}
+
+.close-modal {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    background: var(--bg-body);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.2s ease;
+}
+
+.close-modal:hover {
+    color: var(--danger);
+    background-color: #fee2e2;
+}
+
+.modal-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+}
+
+.modal-image {
+    position: relative;
+    background-color: #f1f5f9;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-image img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-info h2 {
+    font-size: 1.75rem;
+    color: var(--text-main);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+}
+
+.modal-info .description {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.modal-info .prices {
+    margin-top: auto; 
+    margin-bottom: var(--spacing-md);
+}
+
+.modal-info .price {
+    font-size: 1.75rem;
+}
+
+.modal-info .stock {
+    margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+    .modal-product {
+        grid-template-columns: 1fr;
+        padding: var(--spacing-lg);
+        max-height: 85vh; 
+        overflow-y: auto; 
+    }
+    .modal-image img {
+        max-height: 200px;
+    }
+}
